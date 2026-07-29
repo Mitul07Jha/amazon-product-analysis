@@ -1,146 +1,141 @@
-# Amazon Product Analysis
+# 🛒 Amazon Product Analysis
 
-## 📌 Project Objective
+## 📌 Project Overview
 
-The objective of this project was to perform Exploratory Data Analysis (EDA) on an Amazon product dataset to identify trends in product categories, pricing, discounts, and customer engagement. The project demonstrates the complete data analysis workflow, including data cleaning, transformation, visualization, and business insight generation using Python and Pandas.
-
----
-
-# 🧹 Data Cleaning
-
-The following data cleaning steps were performed:
-
-* Inspected the dataset using `df.info()`, `df.head()`, and `df.isnull().sum()`.
-* Removed unnecessary columns such as product links, image links, user IDs, and review IDs.
-* Converted `discounted_price` and `actual_price` from strings to numeric values by removing the ₹ symbol and commas.
-* Converted `discount_percentage` from string format (e.g., `64%`) to numeric values.
-* Converted the `rating` column to a numeric data type and handled invalid values.
-* Cleaned the `rating_count` column by removing commas and converting it to integers.
-* Removed rows containing invalid or missing values where necessary.
-* Saved the cleaned dataset as `amazon_cleaned.csv` for further analysis.
+This is an end-to-end Data Analytics project performed on an Amazon product dataset using Python. The project involves cleaning raw data, performing Exploratory Data Analysis (EDA), creating visualizations, and extracting meaningful business insights.
 
 ---
 
-# 📊 Exploratory Data Analysis (EDA)
+## 🎯 Objectives
 
-## 1. Product Category Distribution
-
-### Insight
-
-* The dataset contains **1,463 products** after cleaning.
-* The largest product subcategory is **USB Cables** under **Computers & Accessories**, with **231 products**.
-* Smart Watches and Smartphones are the second and third largest product groups.
-* The dataset is heavily focused on consumer electronics and computer accessories.
+- Clean and preprocess raw Amazon product data
+- Handle missing values
+- Convert data into appropriate data types
+- Perform Exploratory Data Analysis (EDA)
+- Visualize important trends
+- Generate business insights from the dataset
 
 ---
 
-## 2. Price Savings Analysis
+## 🛠️ Technologies Used
 
-### Insight
-
-* A new column named `discount_amount` was created by subtracting the discounted price from the actual price.
-* **Sony Bravia** offers the highest monetary discount in the dataset.
-* Customers save **₹61,910** on this product compared to its original listed price.
-* Products with the highest monetary savings are generally premium electronic products.
-
----
-
-## 3. Discount Analysis
-
-### Insight
-
-* Products in the dataset offer a wide range of discounts.
-* Higher-priced products often provide larger monetary savings, even if their percentage discounts are not the highest.
-* Monetary discount and percentage discount should be analyzed separately because they represent different aspects of pricing strategy.
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Jupyter Notebook
 
 ---
 
-## 4. Customer Rating Analysis
+## 📂 Project Structure
 
-### Insight
-
-* Product ratings were successfully converted into numerical values, enabling statistical analysis.
-* Most products have ratings clustered around 4 stars, indicating generally positive customer feedback.
-
----
-
-## 5. Correlation Analysis
-
-### Objective
-
-To determine whether products with higher discounts receive more customer reviews.
-
-### Result
-
-* Correlation between **Discount Percentage** and **Rating Count**:
-
-**Correlation Coefficient = 0.012**
-
-### Insight
-
-* The correlation coefficient is extremely close to zero.
-* This indicates **almost no linear relationship** between discount percentage and the number of customer reviews.
-* Offering larger discounts alone does not appear to significantly increase customer engagement.
-* Customer reviews are likely influenced by additional factors such as:
-
-  * Brand reputation
-  * Product quality
-  * Product demand
-  * Customer satisfaction
-  * Marketing and visibility
+```
+amazon-product-analysis/
+│
+├── data/
+│   ├── amazon.csv
+│   └── amazon_cleaned.csv
+│
+├── charts/
+│   ├── correlation_analysis.png
+│   ├── discount_distribution.png
+│   └── main_category_distribution.png
+│
+├── notebook/
+│   └── Amazon_Sales_Analysis.ipynb
+│
+├── README.md
+└── requirements.txt
+```
 
 ---
 
-# 📈 Visualizations
+## 🧹 Data Cleaning
 
-The project includes visualizations created using Matplotlib to support the analysis, including:
+The dataset was cleaned using Pandas by:
 
-* Product category distribution
-* Top discounted products
-* Discount percentage distribution
-* Scatter plot of Discount Percentage vs. Rating Count
-
-These visualizations help identify pricing patterns and customer engagement trends.
-
----
-
-# 💡 Key Findings
-
-* The cleaned dataset contains **1,463 products**.
-* USB Cables represent the largest product subcategory with **231 products**.
-* Sony Bravia provides the highest monetary discount of **₹61,910**.
-* Most products receive customer ratings around **4 stars**.
-* There is **almost no correlation (0.012)** between discount percentage and customer review count.
-* Larger discounts do not necessarily result in more customer engagement.
+- Removing duplicate records
+- Handling missing values
+- Converting data types
+- Cleaning text columns
+- Preparing the dataset for analysis
 
 ---
 
-# 🛠️ Tools & Technologies
+## 📊 Exploratory Data Analysis
 
-* Python
-* Pandas
-* NumPy
-* Matplotlib
-* Jupyter Notebook (VS Code)
+The project includes:
 
----
-
-# 📚 Skills Demonstrated
-
-* Data Cleaning
-* Data Transformation
-* Exploratory Data Analysis (EDA)
-* Data Visualization
-* Feature Engineering
-* Correlation Analysis
-* Business Insight Generation
+- Discount Distribution
+- Main Category Distribution
+- Correlation Analysis
 
 ---
 
-# 🚀 Future Improvements
+## 📈 Visualizations
 
-* Build an interactive Power BI dashboard using the cleaned dataset.
-* Perform sentiment analysis on customer reviews.
-* Analyze pricing strategies across major brands.
-* Create category-wise KPI dashboards.
-* Develop predictive models to estimate product ratings based on pricing and discounts.
+### Discount Distribution
+
+![Discount Distribution](charts/discount_distribution.png)
+
+---
+
+### Main Category Distribution
+
+![Main Category Distribution](charts/main_category_distribution.png)
+
+---
+
+### Correlation Analysis
+
+![Correlation Analysis](charts/correlation_analysis.png)
+
+---
+
+## 💡 Key Insights
+
+- Products are offered with a wide range of discounts.
+- Certain categories contain significantly more products than others.
+- Correlation analysis helps understand relationships between numerical features.
+
+---
+
+## 🚀 How to Run
+
+Clone the repository
+
+```bash
+git clone https://github.com/AbhinavKrishnaJha/amazon-product-analysis.git
+```
+
+Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the notebook
+
+```bash
+jupyter notebook
+```
+
+Open
+
+```
+Amazon_Sales_Analysis.ipynb
+```
+
+---
+
+## 👨‍💻 Author
+
+**Abhinav Krishna Jha**
+
+Aspiring Data Analyst passionate about transforming data into actionable insights.
+
+LinkedIn:
+https://www.linkedin.com/in/abhinav-krishna-jha/
+
+GitHub:
+https://github.com/AbhinavKrishnaJha
